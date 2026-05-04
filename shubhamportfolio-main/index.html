@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shubham | Graphic Designer</title>
+  
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #000000 80%, #660000);
+      color: #fff;
+      text-align: center;
+    }
+    /* ... your rest of CSS here ... */
+  </style>
+</head>
+  <style>
+    .header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.profile-pic {
+  width: 60px;            /* adjust size as you like */
+  height: 60px;
+  border-radius: 50%;      /* makes it round */
+  object-fit: cover;       /* keeps aspect ratio */
+  border: 2px solid #140d0d;
+  box-shadow: 0 0 10px rgba(72, 57, 57, 0.5);
+}
+
+    
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #000000 80%, #140d0d);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: #ff1a1a;
+    }
+
+    header p {
+      color: #ff6666;
+      font-size: 1.2em;
+    }
+
+    section {
+      padding: 50px 20px;
+    }
+
+    .about {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    .about h2 {
+      color: #ff3333;
+    }
+
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 0;
+    }
+
+    .project-card {
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 15px;
+      overflow: hidden;
+      width: 280px;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 1);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .project-card img:hover {
+      opacity: 1;
+    }
+
+    .project-card h3 {
+      padding: 15px;
+      font-size: 1.1em;
+      background: rgba(0, 0, 0, 0.9);
+      margin: 0;
+      color: #ffcccc;
+    }
+    .download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #b30000, #ff0000);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+  background: linear-gradient(135deg, #ff0000, #ff3333);
+}
+
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.95);
+      font-size: 0.9em;
+      color: #ff6666;
+    }
+
+    /* Fullscreen Slider Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+      transition: opacity 0.5s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox .prev, .lightbox .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 0, 0, 0.6);
+      border: none;
+      color: white;
+      font-size: 2em;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+
+    .lightbox .prev:hover, .lightbox .next:hover {
+      background: rgba(255, 0, 0, 1);
+    }
+
+    .lightbox .prev {
+      left: 20px;
+    }
+
+    .lightbox .next {
+      right: 20px;
+    }
+
+    .lightbox .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2em;
+      color: #ff4444;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .lightbox .close:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+ <header>
+  <div class="header-container">
+    <img src="images/preview.png" alt="Shubham Photo" class="profile-pic">
+    <div>
+      <h1>Shubham</h1>
+      <p>Graphic Designer at Tehnoglobe | Adobe Photoshop, Canva & Illustrator</p>
+    </div>
+  </div>
+</header>
+
+  <section class="about">
+    <h2>About Me</h2>
+    <p>Hi, I’m Shubham — a passionate Graphic Designer from Tehnoglobe. I specialize in Adobe Photoshop, Canva and Illustrator, creating stunning visuals and modern designs. I love blending creativity with precision to craft impactful designs that tell a story.</p>
+      <a href="assets/portfolio.pdf" download class="download-btn">
+    <i class="fa-solid fa-download"></i> Download Portfolio
+  </a>
+</section>
+  <section class="resume">
+    <h2>RESUME</h2>
+       <a href="assets/Shubhamresume (8).pdf"  download class="download-btn">
+    <i class="fa-solid fa-download"></i> Download Resume
+       </a>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="project-card"><img src="images/poster1.png" alt="Poster"><h3>Poster Design</h3></div>
+      <div class="project-card"><img src="images/logo1.png" alt="Logo"><h3>Logo Design</h3></div>
+      <div class="project-card"><img src="images/banner1.png" alt="Banner"><h3>Banner Design</h3></div>
+      <div class="project-card"><img src="images/businesscard1.png" alt="Card"><h3>ID Card design</h3></div>
+      <div class="project-card"><img src="images/flyer1.png" alt="Flyer"><h3>Festival posters</h3></div>
+      <div class="project-card"><img src="images/socialpost1.png" alt="Post"><h3>Branding</h3></div>
+      <div class="project-card"><img src="images/menu.png" alt="menu"><h3>Menu design</h3></div>
+    </div>
+  </section>
+  <section class="contact">
+    <h2>Contact Me</h2>
+    <div style="max-width: 600px; margin: 0 auto; background: rgba(0, 0, 0, 0.8); padding: 30px; border-radius: 15px; box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); display: flex; gap: 40px; justify-content: center; align-items: center;">
+      <a href="mailto:pareekshubham991@gmail.com" style="text-decoration: none; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="4" fill="#ff3333"/>
+          <path d="M4 7L12 13L20 7M4 7V17C4 17.5523 4.44772 18 5 18H19C19.5523 18 20 17.5523 20 17V7M4 7L5 6H19L20 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/919166158395" target="_blank" style="text-decoration:none; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <img src="images/whatsapp.jpg" alt="WhatsApp" width="60" height="60" style="border-radius: 12px; box-shadow: 0 0 10px rgba(0,255,0,0.6);">
+      </a>
+          <circle cx="12" cy="12" r="11" fill="#25D366"/>
+          <path d="M12 3C7.03 3 3 7.03 3 12C3 13.72 3.49 15.32 4.35 16.67L3.08 20.5L7.04 19.25C8.34 20.03 9.85 20.5 11.5 20.5C16.47 20.5 20.5 16.47 20.5 11.5C20.5 6.53 16.47 2.5 11.5 2.5M12.05 4.5C15.64 4.5 18.55 7.41 18.55 11C18.55 14.59 15.64 17.5 12.05 17.5C10.89 17.5 9.79 17.19 8.84 16.65L8.56 16.5L6.45 17.03L6.99 15L6.82 14.7C6.21 13.71 5.87 12.55 5.87 11.31C5.87 7.72 8.46 4.5 12.05 4.5M9.09 8.5C8.96 8.5 8.74 8.55 8.56 8.76C8.38 8.97 7.88 9.44 7.88 10.39C7.88 11.34 8.59 12.26 8.68 12.39C8.77 12.52 9.94 14.36 11.76 15.17C13.27 15.84 13.58 15.72 13.92 15.68C14.26 15.64 15.05 15.2 15.22 14.74C15.39 14.28 15.39 13.89 15.34 13.81C15.29 13.73 15.16 13.68 14.97 13.59C14.78 13.5 13.83 13.03 13.66 12.97C13.49 12.91 13.36 12.88 13.23 13.07C13.1 13.26 12.73 13.68 12.62 13.81C12.51 13.94 12.4 13.96 12.21 13.87C12.02 13.78 11.42 13.58 10.71 12.95C10.16 12.46 9.77 11.85 9.66 11.66C9.55 11.47 9.65 11.36 9.74 11.27C9.82 11.19 9.92 11.06 10.01 10.95C10.1 10.84 10.13 10.76 10.19 10.63C10.25 10.5 10.22 10.39 10.17 10.3C10.12 10.21 9.74 9.26 9.58 8.87C9.42 8.5 9.26 8.55 9.14 8.54C9.03 8.53 8.9 8.5 8.77 8.5" fill="white"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 Shubham | Graphic</p>
+  </footer>
+
+  <!-- Fullscreen Lightbox Slider -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" id="closeBtn">&times;</span>
+    <button class="prev" id="prevBtn">&#10094;</button>
+    <img id="lightboxImg" src="" alt="Expanded View">
+    <button class="next" id="nextBtn">&#10095;</button>
+  </div>
+
+  <script>
+    const images = Array.from(document.querySelectorAll('.project-card img'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentIndex = index;
+        showImage();
+        lightbox.classList.add('active');
+      });
+    });
+
+    function showImage() {
+      lightboxImg.style.opacity = 0;
+      setTimeout(() => {
+        lightboxImg.src = images[currentIndex].src;
+        lightboxImg.onload = () => lightboxImg.style.opacity = 1;
+      }, 200);
+    }
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowRight') nextBtn.click();
+      if (e.key === 'ArrowLeft') prevBtn.click();
+      if (e.key === 'Escape') closeBtn.click();
+    });
+  </script>
+</body>
+</html>
